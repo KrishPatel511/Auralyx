@@ -1,6 +1,6 @@
 import JsonLd from "./JsonLd";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://auralyx.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://auralyxskin.vercel.app";
 
 /**
  * LocalBusiness structured data — required on every page (client review, Sep 2026).

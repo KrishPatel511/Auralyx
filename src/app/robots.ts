@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { headers } from "next/headers";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://auralyx.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://auralyxskin.vercel.app";
 const PRODUCTION_HOST = new URL(SITE_URL).hostname;
 
 /**

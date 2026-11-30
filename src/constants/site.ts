@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Auralyx",
 
-  url: "https://auralyx.com",
+  url: "https://auralyxskin.vercel.app",
 
   phone: "+91",
 

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getBlogPath } from "@/src/lib/blogRoutes";
 import { getBlogs } from "@/src/services/blogs";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://auralyx.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://auralyxskin.vercel.app";
 
 const STATIC_ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
