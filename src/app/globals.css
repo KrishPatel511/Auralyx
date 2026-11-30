@@ -1,0 +1,654 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-green-dark: #3d4844;
+  --color-green-muted: #515d59;
+  --color-cream: #ece0d1;
+  --color-beige: #f3ede3;
+  --color-gold: #c5a375;
+  --color-gold-muted: #9a7b4f;
+  --color-ink: #1f2422;
+  --color-ink-light: #e4e6e5;
+  --color-ink-muted: #7e8582;
+
+  --font-fraunces: "Fraunces", serif;
+  --font-hanken: "Hanken Grotesk", sans-serif;
+
+  --radius-lg: 32px;
+  --radius-md: 20px;
+  --radius-sm: 16px;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-book-pulse: book-pulse 2.4s ease-in-out infinite;
+  --animate-book-halo: book-halo 2.4s ease-in-out infinite;
+  --animate-book-ring: book-ring 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  /* transform/opacity only, so the button animates on the GPU without repainting */
+  @keyframes book-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+
+    50% {
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes book-halo {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.45;
+    }
+
+    50% {
+      transform: scale(1.18);
+      opacity: 0;
+    }
+  }
+
+  @keyframes book-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  --animate-marquee: marquee 35s linear infinite;
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-beige/10;
+  }
+
+  /* Elements that slide in (translate) must never create a horizontal scrollbar.
+     "clip" (unlike "hidden") keeps position: sticky working. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-green-dark text-beige font-hanken antialiased selection:bg-gold/30;
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-fraunces font-normal;
+  }
+}
+
+@layer utilities {
+  .fraunces {
+    font-family: var(--font-fraunces);
+  }
+
+  .hanken {
+    font-family: var(--font-hanken);
+  }
+
+  .glass-nav {
+    @apply bg-white/10 backdrop-blur-xl border-b border-white/5;
+  }
+
+  .oval-card {
+    @apply rounded-full aspect-[400/700] overflow-hidden relative;
+    box-shadow: 0px 0px 0px 9px rgba(197, 163, 117, 0.1), 0px 4px 3px rgba(168, 126, 88, 0.3);
+  }
+
+  .btn-gold {
+    @apply bg-gold text-white rounded-full transition-all duration-300 hover:bg-gold-muted hover:-translate-y-0.5 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border border-beige/40 text-beige rounded-full transition-all duration-300 hover:bg-beige/10 hover:border-beige active:scale-95;
+  }
+
+  .leaf-svg {
+    @apply absolute pointer-events-none opacity-60 mix-blend-soft-light;
+  }
+
+  .text-shadow-sm {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+  }
+
+  .hover-pause:hover {
+    animation-play-state: paused;
+  }
+}
+
+.transformation-pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.transformation-bullet {
+  width: 40px;
+  height: 8px;
+  background: #F3EDE3;
+  border-radius: 999px;
+  opacity: 1;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.before-after .transformation-bullet {
+  background: #7E8582;
+}
+
+.transformation-bullet-active {
+  width: 460px;
+  background: #c7a16a;
+}
+
+.before-after .transformation-bullet-active {
+  background: #333C39 !important;
+}
+
+.swiper-slide .transformation-slide {
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+.swiper-slide .transformation-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 32px;
+  background: #80808075;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.swiper-slide-active .transformation-slide::after {
+  opacity: 0;
+}
+
+/* Success Stories Pagination */
+.success-pagination .swiper-pagination-bullet {
+  width: 40px;
+  height: 8px;
+  background: #F3EDE3;
+  border-radius: 999px;
+  opacity: 1;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.success-pagination .swiper-pagination-bullet-active {
+  width: 460px;
+  border-radius: 999px;
+  background: #c5a375;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.blog-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.blog-content .has-text-align-left {
+  text-align: left;
+}
+
+.blog-content .has-text-align-center {
+  text-align: center;
+}
+
+.blog-content .has-text-align-right {
+  text-align: right;
+}
+
+.blog-content .has-text-align-justify {
+  text-align: justify;
+}
+
+.blog-content p {
+  color: #28302d;
+  font-size: 19px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+  font-family: "Hanken Grotesk";
+  text-align: left;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
+.blog-content a {
+  color: #1d3a8a;
+  text-decoration: underline;
+  text-decoration-color: #1d3a8a;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.blog-content a:hover {
+  color: #12275f;
+  text-decoration-color: #12275f;
+}
+
+.blog-content em,
+.blog-content i {
+  font-style: italic;
+}
+
+.blog-content h2 {
+  color: #a8824f;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 56px 0 20px;
+  font-family: 'Fraunces';
+}
+
+.blog-content h3,
+.blog-content h4,
+.blog-content h5,
+.blog-content h6 {
+  color: #28302d;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 27px;
+  margin: 0 0 32px;
+  font-family: "Hanken Grotesk";
+}
+
+.blog-content blockquote p {
+  color: #c5a375 !important;
+  margin: 48px 0 !important;
+  padding-left: 28px !important;
+  font-size: 48px !important;
+  font-style: italic !important;
+  position: relative;
+  font-family: 'Fraunces';
+  font-weight: 300;
+  line-height: 55px !important;
+  letter-spacing: -0.48px;
+}
+
+.blog-content blockquote p::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 2px;
+  height: calc(100% - 8px);
+  background: #c5a375;
+}
+
+.blog-content figure {
+  margin: 56px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Centre images at their natural size (never stretched), with a soft frame. */
+.blog-content figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 16px;
+  box-shadow: 0 18px 40px -16px rgba(40, 48, 45, 0.35);
+}
+
+.blog-content figure figcaption {
+  max-width: 100%;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.blog-content p > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 16px;
+  box-shadow: 0 18px 40px -16px rgba(40, 48, 45, 0.35);
+}
+
+/* .blog-content figure img {
+  width: 100% !important;
+  max-width: 100%;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  border-radius: 24px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+} */
+
+.blog-content figcaption {
+  margin-top: 16px;
+  color: #7e8582;
+  text-align: center;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.blog-content strong {
+  font-weight: 600;
+}
+
+/* Headings and pull quotes keep their own weight even when an author wraps
+   the text in <strong> in the WordPress editor. */
+.blog-content h2 strong,
+.blog-content blockquote strong {
+  font-weight: inherit;
+}
+
+.blog-content .wp-block-table {
+  margin: 40px 0;
+  overflow-x: auto;
+}
+
+.blog-content table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #29302d;
+}
+
+.blog-content th,
+.blog-content td {
+  border: 1px solid #29302d;
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: top;
+  font-family: "Hanken Grotesk";
+  font-size: 15px;
+  line-height: 1.6;
+  color: #28302d;
+}
+
+.blog-content th {
+  font-weight: 700;
+  background: #f3ecdf;
+}
+
+.blog-content .callout {
+  position: relative;
+  background: #f3ecdf;
+  border-left: 3px solid #c5a375;
+  border-radius: 12px;
+  padding: 20px 24px 20px 52px;
+  margin: 40px 0;
+  font-style: italic;
+  color: #515d59;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.blog-content .callout::before {
+  content: "\24D8";
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  font-style: normal;
+  color: #c5a375;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.blog-content .wp-block-buttons {
+  display: flex;
+  justify-content: center;
+  margin: 32px 0;
+}
+
+.blog-content .wp-block-button__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #c6a26d;
+  color: #29302d !important;
+  font-family: "Hanken Grotesk";
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  padding: 16px 32px;
+  border-radius: 999px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.blog-content .wp-block-button__link:hover {
+  background: #d2b07c;
+  transform: scale(1.02);
+}
+
+.blog-content .wp-block-button__link::after {
+  content: "";
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  background-color: #29302d;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transition: transform 0.3s ease;
+}
+
+.blog-content .wp-block-button__link:hover::after {
+  transform: translate(2px, -2px);
+}
+
+/* Lists: Tailwind's preflight strips bullets/numbers, so restore them. */
+.blog-content ul,
+.blog-content ol {
+  margin: 0 0 32px;
+  padding-left: 28px;
+  font-family: "Hanken Grotesk";
+}
+
+.blog-content ul {
+  list-style: disc outside;
+}
+
+.blog-content ol {
+  list-style: decimal outside;
+}
+
+.blog-content ul ul {
+  list-style: circle outside;
+}
+
+.blog-content ul ul,
+.blog-content ol ol,
+.blog-content ul ol,
+.blog-content ol ul {
+  margin: 12px 0 4px;
+}
+
+.blog-content li {
+  margin-bottom: 12px;
+  padding-left: 6px;
+  color: #28302d;
+  font-size: 18px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.blog-content li:last-child {
+  margin-bottom: 0;
+}
+
+.blog-content li::marker {
+  color: #c5a375;
+  font-weight: 600;
+}
+
+/* WordPress / pasted docs often wrap list text in <p>; neutralise the
+   paragraph spacing and sizing so items stay tight and aligned. */
+.blog-content li > p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: left;
+}
+
+.blog-content li > p + p {
+  margin-top: 8px;
+}
+
+/* Spacing between lists and the text/headings around them. */
+.blog-content p:has(+ ul),
+.blog-content p:has(+ ol) {
+  margin-bottom: 20px;
+}
+
+.blog-content h3:has(+ ul),
+.blog-content h3:has(+ ol),
+.blog-content h4:has(+ ul),
+.blog-content h4:has(+ ol) {
+  margin-bottom: 20px;
+}
+
+.blog-content ul + h2,
+.blog-content ol + h2 {
+  margin-top: 56px;
+}
+
+.blog-content ul + h3,
+.blog-content ol + h3,
+.blog-content ul + h4,
+.blog-content ol + h4 {
+  margin-top: 40px;
+}
+
+@media (max-width: 640px) {
+  .blog-content p {
+    font-size: 17px;
+    line-height: 26px;
+    margin-bottom: 24px;
+    text-align: left;
+  }
+
+  .blog-content ul,
+  .blog-content ol {
+    padding-left: 22px;
+    margin-bottom: 28px;
+  }
+
+  .blog-content li {
+    font-size: 16px;
+    padding-left: 4px;
+  }
+}
+.international-bullet {
+  width: 40px;
+  height: 8px;
+  background: #7E8582;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.international-bullet-active {
+  width: 80px;
+  background: #C6A26D;
+}
+
+/* Auto-gliding cocktail cards on concern pages (RelatedMicroneedling) */
+.related-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 5%,
+    #000 95%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 5%,
+    #000 95%,
+    transparent
+  );
+}
+
+.related-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: related-marquee 55s linear infinite;
+}
+
+.related-marquee:hover .related-marquee-track,
+.related-marquee:focus-within .related-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes related-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* People who prefer less motion get a normal swipeable row instead. */
+@media (prefers-reduced-motion: reduce) {
+  .related-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .related-marquee-track {
+    animation: none;
+  }
+}

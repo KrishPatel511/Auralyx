@@ -1,0 +1,41 @@
+# AURALYX Clinic
+
+> AURALYX Clinic is a luxury skin, hair and longevity clinic in Ahmedabad, India, offering bespoke aesthetic treatments backed by AI-led skin analysis and expert practitioners.
+
+AURALYX Clinic is located at 12 Example Street, Ahmedabad, Gujarat 380015, India, open Monday to Saturday, 10:00-18:00. Every treatment begins with a personalised consultation, and select treatments are enhanced with a complimentary 4D AI Skin Analysis. The clinic specialises in facials, injectables, body contouring, hair restoration and longevity-focused skincare.
+
+## Treatments
+
+- [HydraGlass Facial Treatments](https://auralyx.com/treatments/hydra-glass): Korean-inspired glass-skin facials, from classic HydraGlass to Premium, Longevity, Lymphatic Sculpt and Lifting variants.
+- [Signature Treatments](https://auralyx.com/treatments/auralyx-signature): Curated combination treatments including South Korean Glass Skin, XERF Structural Tightening, CO2 Laser and chemical peels.
+- [Body Contouring Treatments](https://auralyx.com/treatments/body-treatment): Bespoke body packages for cellulite, post-pregnancy recovery, weight loss and contouring.
+- [Injectable Treatments](https://auralyx.com/treatments/injectables): Prescription-only injectables, discussed and administered following a medical consultation.
+- [Hair Growth Treatments](https://auralyx.com/treatments/hair-growth): Scientific hair restoration beginning with an AI Scalp & Hair Analysis.
+
+## Skin Concerns
+
+- [Acne](https://auralyx.com/concerns/acne)
+- [Scarring](https://auralyx.com/concerns/acne-scarring)
+- [Dull Skin](https://auralyx.com/concerns/dull-skin)
+- [Loose & Sagging Skin](https://auralyx.com/concerns/loose-skin)
+- [Premature Ageing](https://auralyx.com/concerns/premature-aging)
+- [Uneven Skin Tone](https://auralyx.com/concerns/uneven-skin-tone)
+- [Fine Lines & Wrinkles](https://auralyx.com/concerns/wrinkles)
+
+## Shop
+
+- [Skincare Shop](https://auralyx.com/products): The HydraGlass skincare range - serums, creams and treatment pads.
+
+## Other Pages
+
+- [About](https://auralyx.com/about-us): The clinic's story, practitioners and values.
+- [Our Practitioners](https://auralyx.com/doctors): Meet the aestheticians and medical practitioners behind Auralyx Clinic.
+- [FAQ](https://auralyx.com/faqs): Answers to common questions about treatments, consultations and aftercare.
+- [Blog](https://auralyx.com/blog): Skincare tips and treatment insights from AURALYX practitioners.
+- [Contact](https://auralyx.com/contact-us): 12 Example Street, Ahmedabad, Gujarat 380015, India.
+
+## What makes AURALYX distinct
+
+- Every treatment starts with a personalised consultation, never a generic package.
+- Select treatments include a complimentary 4D AI Skin Analysis from Japan.
+- A longevity-first philosophy: treatments are chosen for long-term skin and hair health, not just short-term results.
