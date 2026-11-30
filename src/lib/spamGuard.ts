@@ -48,7 +48,7 @@ function allowedHosts(req: NextRequest): Set<string> {
 
   try {
     const siteHost = new URL(
-      process.env.NEXT_PUBLIC_SITE_URL || "https://auralyx.com",
+      process.env.NEXT_PUBLIC_SITE_URL || "https://auralyxskin.vercel.app",
     ).host;
     add(siteHost);
     add(siteHost.startsWith("www.") ? siteHost.slice(4) : `www.${siteHost}`);

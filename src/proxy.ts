@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://auralyx.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://auralyxskin.vercel.app";
 const PRODUCTION_HOST = new URL(SITE_URL).hostname;
 
 /**
  * Adds a noindex header on every host except the real production domain —
- * covers the Netlify staging subdomain and deploy previews so they never
- * show up in Google while the live site (auralyx.com) indexes normally.
+ * covers staging hosts and Vercel deploy previews so they never
+ * show up in Google while the live site (auralyxskin.vercel.app) indexes normally.
  */
 export function proxy(request: NextRequest) {
   const response = NextResponse.next();

@@ -5,7 +5,7 @@ import AppProviders from "@/src/providers/AppProviders";
 import { Toaster } from "sonner";
 import LocalBusinessSchema from "@/src/components/seo/LocalBusinessSchema";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://auralyx.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://auralyxskin.vercel.app";
 
 const SITE_NAME = "AURALYX CLINIC";
 const SITE_TITLE = "AURALYX CLINIC | Best Skin, Hair & Longevity Clinic in Ahmedabad, India";

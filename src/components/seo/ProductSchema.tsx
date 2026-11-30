@@ -9,7 +9,7 @@ interface ProductEntry {
   soldOut?: boolean;
 }
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://auralyx.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://auralyxskin.vercel.app";
 
 /** ItemList of Product structured data — reuses the existing products array. */
 export default function ProductSchema({ products }: { products: ProductEntry[] }) {

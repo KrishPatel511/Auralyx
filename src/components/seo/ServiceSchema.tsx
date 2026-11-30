@@ -12,7 +12,7 @@ interface ServiceSchemaProps {
   offers?: ServiceOffer[];
 }
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://auralyx.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://auralyxskin.vercel.app";
 
 function parsePrice(price?: string): number | undefined {
   if (!price) return undefined;
