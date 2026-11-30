@@ -144,3 +144,10 @@ dist/
 !src/app/icon.png
 !src/app/apple-icon.png
 !src/app/favicon.ico
+
+# =========================================================
+# Image exceptions (these must be committed)
+# =========================================================
+!docs/screenshots/*.jpg
+!public/og-image.png
+!src/app/icon.svg
